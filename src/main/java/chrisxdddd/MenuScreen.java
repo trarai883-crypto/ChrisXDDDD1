@@ -9,21 +9,31 @@ import net.minecraft.text.Text;
 public class MenuScreen extends Screen {
     public MenuScreen() { super(Text.literal("ChrisXDDDD")); }
 
+    private static final String[] CROSS = {"Vanilla", "Dot", "Cross", "Square"};
+
     @Override
     protected void init() {
         Config c = Config.INSTANCE;
-        add(0, "FPS Boost: " + onOff(c.boost), () -> { FpsBoost.toggle(); clearAndInit(); });
-        add(1, "FPS Counter: " + onOff(c.showFps), () -> { c.showFps = !c.showFps; Config.save(); clearAndInit(); });
-        add(2, "Coordinates: " + onOff(c.showXyz), () -> { c.showXyz = !c.showXyz; Config.save(); clearAndInit(); });
-        add(3, "Edit HUD", () -> client.setScreen(new HudEditorScreen()));
-        add(4, "Close", this::close);
+        for (int i = 0; i < Hud.NAMES.length; i++) {
+            int n = i;
+            add(i, Hud.NAMES[i] + ": " + onOff(c.show[i]), () -> c.show[n] = !c.show[n]);
+        }
+        add(5, "Red Hitbox: " + onOff(c.hitbox), () -> c.hitbox = !c.hitbox);
+        add(6, "Zoom: " + c.zoom + "x", () -> c.zoom = c.zoom >= 8 ? 2 : c.zoom + 1);
+        add(7, "Crosshair: " + CROSS[c.crosshair], () -> c.crosshair = (c.crosshair + 1) % CROSS.length);
+        add(8, "FPS Boost: " + onOff(c.boost), FpsBoost::toggle);
+        add(9, "Edit HUD", () -> client.setScreen(new HudEditorScreen()));
+        add(10, "Close", this::close);
     }
 
     private static String onOff(boolean b) { return b ? "ON" : "OFF"; }
 
-    private void add(int row, String label, Runnable action) {
-        addDrawableChild(ButtonWidget.builder(Text.literal(label), b -> action.run())
-                .dimensions(width / 2 - 100, height / 4 + row * 24, 200, 20).build());
+    private void add(int n, String label, Runnable action) {
+        addDrawableChild(ButtonWidget.builder(Text.literal(label), b -> {
+                    action.run();
+                    Config.save();
+                    if (client.currentScreen == this) clearAndInit();
+                }).dimensions(width / 2 - 154 + (n % 2) * 158, height / 4 + (n / 2) * 22, 150, 20).build());
     }
 
     @Override

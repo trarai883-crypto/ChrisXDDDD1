@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "name": "ChrisXDDDD",
   "environment": "client",
+  "mixins": ["chrisxdddd.mixins.json"],
   "entrypoints": { "client": ["chrisxdddd.ChrisClient"] },
   "depends": { "minecraft": "1.21.11", "fabricloader": ">=0.18.1", "fabric-api": "*", "java": ">=21" }
 }

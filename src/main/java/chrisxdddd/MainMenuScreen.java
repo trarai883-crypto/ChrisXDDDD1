@@ -2,6 +2,7 @@ package chrisxdddd;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.TitleScreen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.client.gui.screen.option.OptionsScreen;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
@@ -9,14 +10,15 @@ import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
 
 public class MainMenuScreen extends Screen {
-    public MainMenuScreen() { super(Text.literal("ChrisXDDDD")); }
+    public MainMenuScreen() { super(Text.literal("LZ")); }
 
     @Override
     protected void init() {
         add(0, "Singleplayer", () -> client.setScreen(new SelectWorldScreen(this)));
         add(1, "Multiplayer", () -> client.setScreen(new MultiplayerScreen(this)));
         add(2, "Options", () -> client.setScreen(new OptionsScreen(this, client.options)));
-        add(3, "Quit Game", () -> client.scheduleStop());
+        add(3, "Vanilla Screen", () -> { ChrisClient.vanillaTitle = true; client.setScreen(new TitleScreen()); });
+        add(4, "Quit Game", () -> client.scheduleStop());
     }
 
     private void add(int row, String label, Runnable action) {

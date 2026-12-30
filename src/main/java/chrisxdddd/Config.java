@@ -6,9 +6,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class Config {
-    public boolean showFps = true, showXyz = true, boost = false;
-    public int fpsX = 5, fpsY = 5, xyzX = 5, xyzY = 20;
-    // video settings saved before FPS boost, so they can be restored
+    // HUD order: FPS, XYZ, Ping, Food saturation, Keystrokes
+    public boolean[] show = {true, true, true, true, true};
+    public int[][] pos = {{5, 5}, {5, 17}, {5, 29}, {5, 41}, {5, 56}};
+    public boolean boost = false, hitbox = true;
+    public int zoom = 4, crosshair = 0;
+    // video settings saved before FPS boost
     public String oldClouds, oldParticles;
     public boolean oldShadows, oldAo;
     public int oldView, oldSim, oldBlend;
